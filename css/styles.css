@@ -1,0 +1,50 @@
+/* Плавная инерция и маскирование текста по вертикальным границам */
+.masked-title {
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    color: transparent;
+}
+
+/* Кастомный курсор-точка с glow-эффектом для устройств с мышью */
+@media (pointer: fine) {
+    body, a, button, [role="button"], .cursor-pointer, .cursor-grab, .active\:cursor-grabbing {
+        cursor: none !important;
+    }
+}
+
+#custom-cursor-dot {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 7px;
+    height: 7px;
+    border-radius: 9999px;
+    background-color: rgba(255, 255, 255, 0.72);
+    box-shadow:
+        0 0 8px 1px rgba(255, 255, 255, 0.22),
+        0 0 18px 4px rgba(255, 255, 255, 0.08);
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0;
+    transform: translate3d(-100px, -100px, 0) translate(-50%, -50%) scale(1);
+    transition: opacity 0.25s ease, width 0.2s ease, height 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    will-change: transform;
+}
+
+#custom-cursor-dot.is-hover {
+    width: 10px;
+    height: 10px;
+    background-color: rgba(255, 255, 255, 0.85);
+    box-shadow:
+        0 0 10px 2px rgba(255, 255, 255, 0.28),
+        0 0 24px 6px rgba(255, 255, 255, 0.12);
+}
+
+#poster-window[data-clickable="1"] { cursor: pointer; }
+
+#custom-cursor-dot.is-down {
+    width: 5px;
+    height: 5px;
+    background-color: rgba(255, 255, 255, 0.9);
+}

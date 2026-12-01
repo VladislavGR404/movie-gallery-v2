@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Иви — Классика кино</title>
+    <!-- Подключение Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Подключение шрифта Inter и Golos Text для точного попадания в типографику -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Golos Text"', '"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        darkBg: '#111111',
+                        gridLine: '#222222',
+                        iviPink: '#ea003d',
+                    }
+                }
+            }
+        }
+    </script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="bg-darkBg text-white font-sans antialiased selection:bg-iviPink selection:text-white min-h-screen flex flex-col overflow-x-hidden">
+
+    <!-- Кастомный курсор-точка со свечением -->
+    <div id="custom-cursor-dot" class="hidden md:block"></div>
+
+    <!-- Главный контейнер -->
+    <div class="relative flex-1 flex flex-col w-full min-h-screen">
+
+        <!-- Две вертикальные линии сетки строго по бокам колонки с постером (колонки 5 и 6) -->
+        <div class="pointer-events-none fixed inset-0 hidden lg:grid grid-cols-8 z-0">
+            <div class="col-span-4"></div>
+            <div class="col-span-2 border-x border-gridLine h-full"></div>
+            <div class="col-span-2"></div>
+        </div>
+
+        <!-- Верхняя навигационная панель (Header) -->
+        <header class="relative z-10 w-full border-b border-gridLine">
+            <div id="header-grid" class="relative grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 items-center min-h-[76px]">
+
+                <!-- Белая полоса-индикатор в шапке, плавно синхронизирована с основной прокруткой -->
+                <div id="header-progress-bar" class="hidden lg:block absolute bottom-[-1px] left-0 h-[2px] bg-white z-20" style="width: 12.5%;"></div>
+
+                <!-- Колонка 1: Логотип IVI -->
+                <div class="relative h-full flex items-center px-5 lg:px-6 py-4">
+                    <div class="inline-flex items-center justify-center bg-iviPink rounded-[12px] px-3 py-1.5 shadow-lg shadow-iviPink/20">
+                        <span class="font-bold text-xl tracking-tight text-white leading-none">ivi</span>
+                    </div>
+                </div>
+
+                <!-- Колонка 2: Мой Иви -->
+                <div data-nav-index="0" class="nav-item relative h-full flex items-center px-4 lg:px-0 py-4 cursor-pointer group">
+                    <span class="nav-tick hidden lg:block absolute -left-[0.5px] -bottom-[7px] w-[1.5px] h-[14px] bg-white z-20 transition-colors duration-200"></span>
+                    <span class="nav-label text-sm lg:text-[15px] font-medium text-white transition-colors duration-200">Мой Иви</span>
+                </div>
+
+                <!-- Колонка 3: Фильмы -->
+                <div data-nav-index="1" class="nav-item relative h-full flex items-center px-4 lg:px-0 py-4 cursor-pointer group">
+                    <span class="nav-tick hidden lg:block absolute -left-[0.5px] -bottom-[7px] w-[1.5px] h-[14px] bg-white/50 z-20 transition-colors duration-200"></span>
+                    <span class="nav-label text-sm lg:text-[15px] font-medium text-white/60 group-hover:text-white/90 transition-colors duration-200">Фильмы</span>
+                </div>
+
+                <!-- Колонка 4: Сериалы -->
+                <div data-nav-index="2" class="nav-item relative h-full flex items-center px-4 lg:px-0 py-4 cursor-pointer group">
+                    <span class="nav-tick hidden lg:block absolute -left-[0.5px] -bottom-[7px] w-[1.5px] h-[14px] bg-white/50 z-20 transition-colors duration-200"></span>
+                    <span class="nav-label text-sm lg:text-[15px] font-medium text-white/60 group-hover:text-white/90 transition-colors duration-200">Сериалы</span>
+                </div>
+
+                <!-- Колонка 5: Детям -->
+                <div data-nav-index="3" class="nav-item relative h-full flex items-center px-4 lg:px-0 py-4 cursor-pointer group">
+                    <span class="nav-tick hidden lg:block absolute -left-[0.5px] -bottom-[7px] w-[1.5px] h-[14px] bg-white/50 z-20 transition-colors duration-200"></span>
+                    <span class="nav-label text-sm lg:text-[15px] font-medium text-white/60 group-hover:text-white/90 transition-colors duration-200">Детям</span>
+                </div>
+
+                <!-- Колонка 6: ТВ -->
+                <div data-nav-index="4" class="nav-item relative h-full flex items-center px-4 lg:px-0 py-4 cursor-pointer group">
+                    <span class="nav-tick hidden lg:block absolute -left-[0.5px] -bottom-[7px] w-[1.5px] h-[14px] bg-white/50 z-20 transition-colors duration-200"></span>
+                    <span class="nav-label text-sm lg:text-[15px] font-medium text-white/60 group-hover:text-white/90 transition-colors duration-200">ТВ</span>
+                </div>
+
+                <!-- Колонка 7: Шоу -->
+                <div data-nav-index="5" class="nav-item relative h-full flex items-center px-4 lg:px-0 py-4 cursor-pointer group">
+                    <span class="nav-tick hidden lg:block absolute -left-[0.5px] -bottom-[7px] w-[1.5px] h-[14px] bg-white/50 z-20 transition-colors duration-200"></span>
+                    <span class="nav-label text-sm lg:text-[15px] font-medium text-white/60 group-hover:text-white/90 transition-colors duration-200">Шоу</span>
+                </div>
+
+                <!-- Колонка 8: Блогеры -->
+                <div data-nav-index="6" class="nav-item relative h-full flex items-center px-4 lg:px-0 py-4 cursor-pointer group">
+                    <span class="nav-tick hidden lg:block absolute -left-[0.5px] -bottom-[7px] w-[1.5px] h-[14px] bg-white/50 z-20 transition-colors duration-200"></span>
+                    <span class="nav-label text-sm lg:text-[15px] font-medium text-white/60 group-hover:text-white/90 transition-colors duration-200">Блогеры</span>
+                </div>
+
+            </div>
+        </header>
+
+        <!-- Основное рабочее пространство -->
+        <main class="relative z-10 flex-1 flex flex-col select-none">
+
+            <!-- Верхняя часть до середины экрана: горизонтальная лента заголовков -->
+            <div id="carousel-area" class="w-full h-[calc(50vh-76px)] min-h-[180px] border-b border-gridLine flex flex-col justify-end pb-3 overflow-hidden relative cursor-grab active:cursor-grabbing">
+                <!-- Подвижная лента категорий -->
+                <!-- Кнопка возврата из подсписка на верхний уровень -->
+                <button id="back-btn" type="button" style="display:none" class="absolute top-4 left-5 lg:left-6 z-20 items-center gap-2 text-[13px] font-medium text-white/60 hover:text-white transition-colors duration-200">
+                    <span aria-hidden="true">←</span><span id="back-label"></span>
+                </button>
+                <div id="titles-track" class="relative flex items-baseline will-change-transform">
+                    <!-- Заголовки генерируются через JS -->
+                </div>
+            </div>
+
+            <!-- Нижняя половина экрана: Описание слева + Окно постеров строго между вертикальными полосами -->
+            <div class="w-full flex-1 grid grid-cols-1 lg:grid-cols-8 min-h-[50vh]">
+
+                <!-- Левая часть (Колонки 1-4): Текстовое описание текущей категории -->
+                <div class="lg:col-span-4 px-5 lg:pl-6 lg:pr-12 pt-6 pb-8 flex flex-col justify-between">
+                    <p id="category-description" class="text-sm sm:text-[20px] leading-[1.55] text-[#d4d4d4] max-w-[550px] font-normal transition-opacity duration-200">
+                        Это культовый роман Марио Пьюзо (1969) и одноимённый фильм Фрэнсиса Форда Копполы (1972) о жизни и борьбе за власть нью-йоркского мафиозного клана Корлеоне в 1945–1955 годах.
+                    </p>
+                </div>
+
+                <!-- Правая часть (Колонки 5-6): Окно с маской строго по вертикальным линиям -->
+                <div id="poster-window" class="lg:col-span-2 mx-5 lg:mx-0 mb-8 lg:mb-0 overflow-hidden relative bg-black cursor-grab active:cursor-grabbing">
+                    <!-- Слой постеров: текущее фото стоит на месте, новое наезжает поверх него -->
+                    <div id="posters-track" class="relative h-full w-full">
+                        <!-- Постеры генерируются через JS -->
+                    </div>
+                </div>
+
+                <!-- Колонки 7-8: Пустое пространство -->
+                <div class="hidden lg:block lg:col-span-2"></div>
+
+            </div>
+        </main>
+    </div>
+
+    <!-- Модули приложения (порядок важен: данные → шапка → лента → переходы → курсор → запуск) -->
+    <script src="js/data.js"></script>
+    <script src="js/header.js"></script>
+    <script src="js/carousel.js"></script>
+    <script src="js/navigation.js"></script>
+    <script src="js/cursor.js"></script>
+    <script src="js/main.js"></script>
+</body>
+</html>
